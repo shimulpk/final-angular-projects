@@ -1,0 +1,159 @@
+/* ==========================
+   Page
+========================== */
+
+.container-fluid {
+    animation: fadeIn .3s ease-in-out;
+}
+
+/* ==========================
+   Card
+========================== */
+
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px 20px;
+}
+
+.card-header h4 {
+    font-weight: 600;
+}
+
+/* ==========================
+   Table
+========================== */
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 600;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* ==========================
+   Status
+========================== */
+
+.badge {
+    font-size: .82rem;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.btn-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    padding: 0;
+}
+
+.btn-sm i {
+    font-size: 15px;
+}
+
+.btn-light {
+    font-weight: 500;
+}
+
+.btn-info {
+    color: #fff;
+}
+
+.btn-info:hover {
+    color: #fff;
+}
+
+/* ==========================
+   Loading
+========================== */
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ==========================
+   Empty Data
+========================== */
+
+.text-muted {
+    font-size: .95rem;
+    font-weight: 500;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width:768px) {
+
+    .card-header {
+
+        flex-direction: column;
+
+        align-items: flex-start !important;
+
+        gap: 12px;
+
+    }
+
+    .table {
+
+        font-size: 14px;
+
+    }
+
+    .btn-sm {
+
+        width: 34px;
+
+        height: 34px;
+
+    }
+
+}
+
+/* ==========================
+   Animation
+========================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}

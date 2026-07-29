@@ -1,0 +1,105 @@
+<header class="header">
+  <!-- Left -->
+  <div class="header-left">
+    <button class="btn menu-btn" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <h4 class="title mb-0">PK Fashions</h4>
+  </div>
+
+  <!-- Center -->
+  <div class="header-search">
+    <div class="input-group">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search"></i>
+      </span>
+
+      <input type="text" class="form-control" placeholder="Search..." />
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="header-right">
+    <!-- Notification -->
+    <button class="icon-btn">
+      <i class="bi bi-bell"></i>
+    </button>
+
+    <!-- Message -->
+    <button class="icon-btn">
+      <i class="bi bi-envelope"></i>
+    </button>
+
+    <!-- Dark Mode -->
+    <button class="icon-btn">
+      <i class="bi bi-moon"></i>
+    </button>
+
+    <!-- Full Screen -->
+    <button class="icon-btn">
+      <i class="bi bi-arrows-fullscreen"></i>
+    </button>
+
+  <!-- User Dropdown -->
+<div class="dropdown">
+
+  <button
+    class="btn profile-btn dropdown-toggle"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false">
+
+    <div class="profile-avatar">
+      {{ userInitial }}
+    </div>
+
+    <div class="profile-details">
+      <div class="profile-name">
+        {{ user?.name }}
+      </div>
+
+      <div class="profile-role">
+        {{ displayRole }}
+      </div>
+    </div>
+
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end shadow">
+
+    <li>
+      <a class="dropdown-item" routerLink="/users/profile">
+        <i class="bi bi-person me-2"></i>
+        My Profile
+      </a>
+    </li>
+
+    <li>
+      <a class="dropdown-item" routerLink="/users/change-password">
+        <i class="bi bi-key me-2"></i>
+        Change Password
+      </a>
+    </li>
+
+    <li>
+      <hr class="dropdown-divider">
+    </li>
+
+    <li>
+      <button
+        class="dropdown-item text-danger"
+        (click)="logout()">
+
+        <i class="bi bi-box-arrow-right me-2"></i>
+
+        Logout
+
+      </button>
+    </li>
+
+  </ul>
+
+</div>
+  </div>
+</header>

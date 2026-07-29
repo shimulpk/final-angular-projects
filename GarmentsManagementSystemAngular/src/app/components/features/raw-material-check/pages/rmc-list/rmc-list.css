@@ -1,0 +1,26 @@
+.container-fluid{
+    padding:20px;
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+}
+
+.card-header{
+    font-size:20px;
+    font-weight:600;
+}
+
+.table th,
+.table td{
+    vertical-align:middle;
+}
+
+.btn{
+    border-radius:6px;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+}

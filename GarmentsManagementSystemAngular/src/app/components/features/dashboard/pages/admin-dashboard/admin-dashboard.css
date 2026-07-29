@@ -1,0 +1,478 @@
+:host {
+  display: block;
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.card {
+  border-radius: 12px;
+  transition: all .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.12);
+}
+
+/* ===========================
+   Card Header
+=========================== */
+
+.card-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  font-weight: 600;
+}
+
+/* ===========================
+   Summary Icons
+=========================== */
+
+.card i {
+  font-size: 2rem;
+}
+
+/* ===========================
+   Summary Number
+=========================== */
+
+.card h3 {
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+/* ===========================
+   Progress
+=========================== */
+
+.progress {
+  height: 10px;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ===========================
+   Badge
+=========================== */
+
+.badge {
+  font-size: .75rem;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+/* ===========================
+   Loading
+=========================== */
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+
+  .card h3 {
+    font-size: 1.4rem;
+  }
+
+  .table {
+    font-size: .85rem;
+  }
+
+}
+
+/* ==============================
+   Dashboard Header
+============================== */
+
+.dashboard-header{
+
+    background: linear-gradient(135deg,#0d6efd,#4f8dfd);
+
+    border-radius:16px;
+
+    padding:25px 30px;
+
+    color:#fff;
+
+    box-shadow:0 10px 25px rgba(13,110,253,.25);
+
+}
+
+.today-box{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,.15);
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    color:#fff;
+
+    backdrop-filter: blur(10px);
+
+}
+
+/* ==============================
+   Summary Cards
+============================== */
+
+.summary-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:22px;
+
+    border-radius:16px;
+
+    color:#fff;
+
+    transition:.3s;
+
+    box-shadow:0 10px 22px rgba(0,0,0,.10);
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.summary-card .icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(255,255,255,.20);
+
+}
+
+.summary-card .icon i{
+
+    font-size:28px;
+
+}
+
+.summary-card h3{
+
+    margin:0;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.summary-card span{
+
+    font-size:14px;
+
+    opacity:.95;
+
+}
+
+/* Colors */
+
+.users{
+
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+
+}
+
+.buyers{
+
+    background:linear-gradient(135deg,#16a34a,#4ade80);
+
+}
+
+.vendors{
+
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+
+}
+
+.items{
+
+    background:linear-gradient(135deg,#06b6d4,#67e8f9);
+
+}
+
+.orders{
+
+    background:linear-gradient(135deg,#ef4444,#f87171);
+
+}
+
+.shipments{
+
+    background:linear-gradient(135deg,#7c3aed,#a78bfa);
+
+}
+
+/* ==========================
+   Section
+========================== */
+
+.dashboard-section{
+
+    border:none;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+}
+
+/* ==========================
+   Production
+========================== */
+
+.production-card{
+
+    background:#fff;
+
+    border-radius:16px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.production-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.production-icon{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+}
+
+.production-title{
+
+    font-weight:600;
+
+    color:#6c757d;
+
+}
+
+.production-value{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    margin-top:10px;
+
+}
+
+/* ==========================
+   Status Cards
+========================== */
+
+.status-card{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    color:#fff;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+    transition:.3s;
+
+}
+
+.status-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.status-card h6{
+
+    margin:0;
+
+    opacity:.9;
+
+}
+
+.status-card h2{
+
+    margin-top:10px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.status-card i{
+
+    font-size:45px;
+
+    opacity:.25;
+
+}
+
+.status-card.primary{
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+}
+
+.status-card.warning{
+
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+
+}
+
+.status-card.success{
+
+    background:linear-gradient(135deg,#15803d,#22c55e);
+
+}
+
+
+/* ===================================
+   Order Table
+=================================== */
+
+.order-table thead{
+
+    background:#0d6efd;
+
+    color:#fff;
+
+}
+
+.order-table thead th{
+
+    padding:16px;
+
+    font-weight:600;
+
+    border:none;
+
+}
+
+.order-table tbody td{
+
+    padding:18px 16px;
+
+    border-color:#eef2f7;
+
+}
+
+.order-table tbody tr{
+
+    transition:.25s;
+
+}
+
+.order-table tbody tr:hover{
+
+    background:#f5f9ff;
+
+    transform:scale(1.003);
+
+}
+
+.qty-badge{
+
+    background:#eef4ff;
+
+    color:#0d6efd;
+
+    padding:6px 14px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+.order-progress{
+
+    height:10px;
+
+    border-radius:20px;
+
+    background:#e9ecef;
+
+}
+
+.order-progress .progress-bar{
+
+    border-radius:20px;
+
+}
+
+.order-table .badge{
+
+    font-size:.75rem;
+
+    font-weight:600;
+
+}
+

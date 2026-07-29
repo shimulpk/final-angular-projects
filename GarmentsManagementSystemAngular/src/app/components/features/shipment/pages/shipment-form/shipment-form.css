@@ -1,0 +1,167 @@
+/* ==========================================
+   Page
+========================================== */
+
+.container-fluid {
+
+    max-width: 1100px;
+
+}
+
+/* ==========================================
+   Card
+========================================== */
+
+.card {
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+.card-header {
+
+    padding: 16px 20px;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+.card-body {
+
+    padding: 25px;
+
+}
+
+/* ==========================================
+   Form
+========================================== */
+
+.form-label {
+
+    font-weight: 600;
+
+    color: #334155;
+
+    margin-bottom: 6px;
+
+}
+
+.form-control,
+.form-select {
+
+    border-radius: 8px;
+
+    min-height: 44px;
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    border-color: #0d6efd;
+
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+
+}
+
+/* ==========================================
+   Shipment Information Card
+========================================== */
+
+.bg-light {
+
+    border: 1px solid #e9ecef;
+
+    border-radius: 10px;
+
+}
+
+.bg-light .card-header {
+
+    background: #f8f9fa;
+
+    border-bottom: 1px solid #dee2e6;
+
+    font-size: 16px;
+
+}
+
+.bg-light .form-control {
+
+    background: #ffffff;
+
+    font-weight: 500;
+
+}
+
+/* ==========================================
+   Textarea
+========================================== */
+
+textarea.form-control {
+
+    resize: vertical;
+
+    min-height: 110px;
+
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.btn {
+
+    min-width: 120px;
+
+    border-radius: 8px;
+
+    font-weight: 500;
+
+}
+
+.btn i {
+
+    margin-right: 4px;
+
+}
+
+/* ==========================================
+   Validation
+========================================== */
+
+.text-danger {
+
+    font-size: 13px;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 768px) {
+
+    .card-body {
+
+        padding: 18px;
+
+    }
+
+    .d-flex.justify-content-end {
+
+        flex-direction: column;
+
+    }
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+}

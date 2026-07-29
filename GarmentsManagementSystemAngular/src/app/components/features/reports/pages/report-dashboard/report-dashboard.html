@@ -1,0 +1,268 @@
+<div class="container-fluid py-4">
+
+    <!-- ===========================
+       Page Title
+  ============================ -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h3 class="fw-bold mb-1">
+
+                <i class="bi bi-bar-chart-fill me-2"></i>
+
+                Reports Dashboard
+
+            </h3>
+
+            <p class="text-muted mb-0">
+
+                Garments Management System Analytics
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ===========================
+       Loading
+  ============================ -->
+
+    <div *ngIf="loading" class="text-center py-5">
+
+        <div class="spinner-border text-primary">
+
+        </div>
+
+    </div>
+
+    <div *ngIf="!loading && report">
+
+        <!-- ===========================
+         Summary Cards
+    ============================ -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card buyers">
+
+                    <h6>Total Buyers</h6>
+
+                    <h2>{{ report.totalBuyers }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card styles">
+
+                    <h6>Total Styles</h6>
+
+                    <h2>{{ report.totalStyles }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card orders">
+
+                    <h6>Total Orders</h6>
+
+                    <h2>{{ report.totalOrders }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card vendors">
+
+                    <h6>Total Vendors</h6>
+
+                    <h2>{{ report.totalVendors }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card purchase">
+
+                    <h6>Purchase Orders</h6>
+
+                    <h2>{{ report.totalPurchaseOrders }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card items">
+
+                    <h6>Total Items</h6>
+
+                    <h2>{{ report.totalItems }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card grn">
+
+                    <h6>Goods Receive</h6>
+
+                    <h2>{{ report.totalGrns }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card issue">
+
+                    <h6>Material Issues</h6>
+
+                    <h2>{{ report.totalMaterialIssues }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card line">
+
+                    <h6>Production Lines</h6>
+
+                    <h2>{{ report.totalProductionLines }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card machine">
+
+                    <h6>Machines</h6>
+
+                    <h2>{{ report.totalMachines }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card packing">
+
+                    <h6>Packing Plans</h6>
+
+                    <h2>{{ report.totalPackingPlans }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="dashboard-card shipment">
+
+                    <h6>Total Shipments</h6>
+
+                    <h2>{{ report.totalShipments }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===========================================
+     Charts Section
+=========================================== -->
+
+        <div class="row g-4">
+
+            <!-- ===========================
+       Production Summary
+  ============================ -->
+
+            <div class="col-lg-6">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-header bg-white">
+
+                        <h5 class="mb-0">
+
+                            🥧 Production Summary
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div style="height: 420px;">
+
+                            <canvas id="productionChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+       Module Summary
+  ============================ -->
+
+            <div class="col-lg-6">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-header bg-white">
+
+                        <h5 class="mb-0">
+
+                            📊 Module Summary
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div style="height: 420px;">
+
+                            <canvas id="moduleChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,99 @@
+<div class="container-fluid">
+  <div class="card shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">
+        {{ isEdit ? 'Update UOM' : 'Add UOM  (UNIT OF MESUREMENT)' }}
+      </h4>
+
+      <a routerLink="/uoms" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i>
+
+        Back
+      </a>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="uomForm" (ngSubmit)="saveUom()">
+        <div class="row">
+          <!-- Product Name Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label"> Product Name </label>
+            <select class="form-select" formControlName="productName">
+              <option value="" disabled selected>Select Product Name</option>
+              <option value="Short Sleeve Shirt">Short Sleeve Shirt</option>
+              <option value="Full Sleeve Shirt">Full Sleeve Shirt</option>
+            </select>
+          </div>
+
+          <!-- Size Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label"> Size </label>
+            <select class="form-select" formControlName="size">
+              <option value="" disabled selected>Select Size</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+
+          <!-- Body -->
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label"> Body </label>
+
+            <input type="number" step="0.01" class="form-control" formControlName="body" />
+          </div>
+
+          <!-- Sleeve -->
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label"> Sleeve </label>
+
+            <input type="number" step="0.01" class="form-control" formControlName="sleeve" />
+          </div>
+
+          <!-- Pocket -->
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label"> Pocket </label>
+
+            <input type="number" step="0.01" class="form-control" formControlName="pocket" />
+          </div>
+
+          <!-- Wastage -->
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label"> Wastage (%) </label>
+
+            <input type="number" step="0.01" class="form-control" formControlName="wastage" />
+          </div>
+
+          <!-- Shrinkage -->
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label"> Shrinkage (%) </label>
+
+            <input type="number" step="0.01" class="form-control" formControlName="shrinkage" />
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">
+            <i class="bi bi-arrow-clockwise"></i>
+
+            Reset
+          </button>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi" [class.bi-plus-circle]="!isEdit" [class.bi-pencil-square]="isEdit"> </i>
+
+            {{ isEdit ? 'Update UOM' : 'Save UOM' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

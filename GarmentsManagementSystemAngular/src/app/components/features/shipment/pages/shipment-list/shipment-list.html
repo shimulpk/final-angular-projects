@@ -1,0 +1,208 @@
+<div class="container-fluid py-4">
+
+  <div class="card shadow-sm border-0">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+      <h4 class="mb-0">
+
+        <i class="bi bi-truck me-2"></i>
+
+        Shipment List
+
+      </h4>
+
+      <a
+        routerLink="/shipments/add"
+        class="btn btn-light">
+
+        <i class="bi bi-plus-circle me-1"></i>
+
+        Create Shipment
+
+      </a>
+
+    </div>
+
+    <div class="card-body">
+
+      <div
+        *ngIf="loading"
+        class="text-center py-5">
+
+        <div
+          class="spinner-border text-primary">
+
+        </div>
+
+      </div>
+
+      <div
+        class="table-responsive"
+        *ngIf="!loading">
+
+        <table
+          class="table table-hover table-bordered align-middle">
+
+          <thead class="table-dark">
+
+            <tr>
+
+              <th>#</th>
+
+              <th>Shipment No</th>
+
+              <th>Packing Plan</th>
+
+              <th>Buyer</th>
+
+              <th>Order No</th>
+
+              <th>Style No</th>
+
+              <th class="text-end">
+                Qty
+              </th>
+
+              <th>Shipment Date</th>
+
+              <th class="text-center">
+                Status
+              </th>
+
+              <th class="text-center">
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let shipment of shipments; let i = index">
+
+              <td>
+
+                {{ i + 1 }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.shipmentNo }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.packingPlanNo }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.buyerName }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.orderNo }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.styleNo }}
+
+              </td>
+
+              <td class="text-end">
+
+                {{ shipment.shipmentQty }}
+
+              </td>
+
+              <td>
+
+                {{ shipment.shipmentDate }}
+
+              </td>
+
+              <td class="text-center">
+
+                <span
+                  *ngIf="shipment.status === 'PENDING'"
+                  class="badge bg-warning text-dark">
+
+                  Pending
+
+                </span>
+
+                <span
+                  *ngIf="shipment.status === 'SHIPPED'"
+                  class="badge bg-success">
+
+                  Shipped
+
+                </span>
+
+              </td>
+
+              <td class="text-center">
+
+                <button
+                  class="btn btn-sm btn-info me-1"
+                  (click)="view(shipment.id)">
+
+                  <i class="bi bi-eye"></i>
+
+                </button>
+
+                <button
+                  *ngIf="shipment.status === 'PENDING'"
+                  class="btn btn-sm btn-warning me-1"
+                  (click)="edit(shipment.id)">
+
+                  <i class="bi bi-pencil-square"></i>
+
+                </button>
+
+                <button
+                  *ngIf="shipment.status === 'PENDING'"
+                  class="btn btn-sm btn-success"
+                  (click)="ship(shipment.id)">
+
+                  <i class="bi bi-check-circle"></i>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="shipments.length === 0">
+
+              <td
+                colspan="10"
+                class="text-center text-muted py-4">
+
+                No Shipment Found
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

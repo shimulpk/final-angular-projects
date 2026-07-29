@@ -1,0 +1,199 @@
+/* ==========================================
+   Dashboard
+========================================== */
+
+.dashboard-card {
+
+  border-radius: 14px;
+
+  padding: 22px;
+
+  color: #fff;
+
+  min-height: 120px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  transition: .3s;
+
+  cursor: default;
+
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+
+}
+
+.dashboard-card:hover {
+
+  transform: translateY(-6px);
+
+  box-shadow: 0 16px 28px rgba(0,0,0,.15);
+
+}
+
+/* ==========================================
+   Title
+========================================== */
+
+.dashboard-card h6 {
+
+  margin-bottom: 12px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  opacity: .9;
+
+}
+
+.dashboard-card h2 {
+
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+}
+
+/* ==========================================
+   Card Colors
+========================================== */
+
+.buyers {
+
+  background: linear-gradient(135deg,#0d6efd,#3b82f6);
+
+}
+
+.styles {
+
+  background: linear-gradient(135deg,#6610f2,#8b5cf6);
+
+}
+
+.orders {
+
+  background: linear-gradient(135deg,#198754,#22c55e);
+
+}
+
+.vendors {
+
+  background: linear-gradient(135deg,#fd7e14,#f59e0b);
+
+}
+
+.purchase {
+
+  background: linear-gradient(135deg,#20c997,#14b8a6);
+
+}
+
+.items {
+
+  background: linear-gradient(135deg,#dc3545,#ef4444);
+
+}
+
+.grn {
+
+  background: linear-gradient(135deg,#6f42c1,#7c3aed);
+
+}
+
+.issue {
+
+  background: linear-gradient(135deg,#0dcaf0,#06b6d4);
+
+}
+
+.line {
+
+  background: linear-gradient(135deg,#795548,#8d6e63);
+
+}
+
+.machine {
+
+  background: linear-gradient(135deg,#607d8b,#78909c);
+
+}
+
+.packing {
+
+  background: linear-gradient(135deg,#e91e63,#ec4899);
+
+}
+
+.shipment {
+
+  background: linear-gradient(135deg,#343a40,#495057);
+
+}
+
+/* ==========================================
+   Chart Card
+========================================== */
+
+.card {
+
+  border-radius: 14px;
+
+}
+
+.card-header {
+
+  border-bottom: 1px solid #ececec;
+
+  font-weight: 600;
+
+}
+
+.card-body {
+
+  padding: 30px;
+
+}
+
+/* ==========================================
+   Chart Area
+========================================== */
+
+canvas {
+
+  max-width: 100%;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 768px) {
+
+  .dashboard-card {
+
+    min-height: 100px;
+
+    padding: 18px;
+
+  }
+
+  .dashboard-card h2 {
+
+    font-size: 28px;
+
+  }
+
+  .card-body {
+
+    padding: 18px;
+
+  }
+
+}

@@ -1,0 +1,156 @@
+/* ==========================
+   Page
+========================== */
+
+.container-fluid {
+    animation: fadeIn .3s ease-in-out;
+}
+
+/* ==========================
+   Card
+========================== */
+
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: none;
+}
+
+.card-header {
+    padding: 16px 20px;
+}
+
+.card-header h4 {
+    font-weight: 600;
+}
+
+/* ==========================
+   Section Card
+========================== */
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.bg-light .card-header {
+    background: #eef2f6;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+}
+
+/* ==========================
+   Form
+========================== */
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    background: #fff;
+    border-radius: 8px;
+    min-height: 44px;
+}
+
+.form-control:read-only {
+    background: #fdfdfd;
+    cursor: default;
+}
+
+/* ==========================
+   Textarea
+========================== */
+
+textarea.form-control {
+    resize: none;
+}
+
+/* ==========================
+   Badge
+========================== */
+
+.badge {
+    font-size: .85rem;
+    padding: 8px 14px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.btn {
+    min-width: 130px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn i {
+    font-size: 15px;
+}
+
+/* ==========================
+   Loading
+========================== */
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width:768px) {
+
+    .card-header {
+
+        flex-direction: column;
+
+        align-items: flex-start !important;
+
+        gap: 10px;
+
+    }
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+    .d-flex.justify-content-end {
+
+        flex-direction: column;
+
+    }
+
+}
+
+/* ==========================
+   Animation
+========================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}

@@ -1,0 +1,46 @@
+<app-admin-dashboard
+  *ngIf="isAdmin">
+</app-admin-dashboard>
+
+<app-merchandiser-dashboard
+  *ngIf="isMerchandiser">
+</app-merchandiser-dashboard>
+
+<app-store-dashboard
+  *ngIf="isStoreManager">
+</app-store-dashboard>
+
+
+<app-purchase-dashboard
+  *ngIf="isPurchaseManager">
+</app-purchase-dashboard>
+
+<app-production-dashboard
+  *ngIf="isProductionManager">
+</app-production-dashboard>
+
+<app-cutting-dashboard
+  *ngIf="isCuttingManager">
+</app-cutting-dashboard>
+
+<app-sewing-dashboard
+  *ngIf="isSewingManager">
+</app-sewing-dashboard>
+
+<app-finishing-dashboard
+  *ngIf="isFinishingManager">
+</app-finishing-dashboard>
+
+<app-packing-dashboard
+  *ngIf="isPackingManager">
+</app-packing-dashboard>
+
+<div
+  *ngIf="!isAdmin && !isMerchandiser && !isStoreManager 
+  && !isPurchaseManager && !isProductionManager && !isCuttingManager && !isSewingManager
+  && !isFinishingManager && !isPackingManager"
+  class="container py-5 text-center">
+
+  <h3>Dashboard Coming Soon</h3>
+
+</div>

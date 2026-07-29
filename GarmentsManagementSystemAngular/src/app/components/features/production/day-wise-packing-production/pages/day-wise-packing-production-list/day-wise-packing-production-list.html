@@ -1,0 +1,234 @@
+<div class="container-fluid py-4">
+
+  <div class="card shadow-sm border-0">
+
+    <div
+      class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+      <h4 class="mb-0">
+
+        <i class="bi bi-box-seam me-2"></i>
+
+        Day Wise Packing Production
+
+      </h4>
+
+      <button
+        class="btn btn-light"
+        (click)="addNew()">
+
+        <i class="bi bi-plus-circle me-2"></i>
+
+        Add Production
+
+      </button>
+
+    </div>
+
+    <div class="card-body">
+
+      <!-- Search -->
+
+      <div class="row mb-4">
+
+        <div class="col-md-5">
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search Packing Plan / Buyer / Order / Style..."
+            [(ngModel)]="searchText"
+            (keyup)="search()">
+
+        </div>
+
+      </div>
+
+      <!-- Loading -->
+
+      <div
+        *ngIf="loading"
+        class="text-center py-5">
+
+        <div class="spinner-border text-primary"></div>
+
+      </div>
+
+      <!-- Table -->
+
+      <div
+        *ngIf="!loading"
+        class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead class="table-dark">
+
+            <tr>
+
+              <th>#</th>
+
+              <th>Packing Plan</th>
+
+              <th>Buyer</th>
+
+              <th>Order No</th>
+
+              <th>Style</th>
+
+              <th>Color</th>
+
+              <th class="text-center">
+
+                Target Qty
+
+              </th>
+
+              <th class="text-center">
+
+                Packed So Far
+
+              </th>
+
+              <th class="text-center">
+
+                Remaining
+
+              </th>
+
+              <th class="text-center">
+
+                Status
+
+              </th>
+
+              <th class="text-center">
+
+                Action
+
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="
+                let production of filteredProductions;
+                let i = index
+              ">
+
+              <td>
+
+                {{ i + 1 }}
+
+              </td>
+
+              <td>
+
+                <span class="badge bg-primary">
+
+                  {{ production.packingPlanCode }}
+
+                </span>
+
+              </td>
+
+              <td>
+
+                {{ production.buyerName }}
+
+              </td>
+
+              <td>
+
+                {{ production.orderNo }}
+
+              </td>
+
+              <td>
+
+                {{ production.styleNo }}
+
+              </td>
+
+              <td>
+
+                {{ production.color }}
+
+              </td>
+
+              <td class="text-center fw-bold">
+
+                {{ production.targetQty }}
+
+              </td>
+
+              <td class="text-center text-success fw-bold">
+
+                {{ production.packedSoFar }}
+
+              </td>
+
+              <td class="text-center text-danger fw-bold">
+
+                {{ production.remaining }}
+
+              </td>
+
+              <td class="text-center">
+
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-success': production.status === 'READY_TO_SHIP',
+                    'bg-warning text-dark': production.status === 'PENDING'
+                  }">
+
+                  {{ production.status }}
+
+                </span>
+
+              </td>
+
+              <td class="text-center">
+
+                <button
+                  class="btn btn-sm btn-info"
+                  (click)="view(production.packingPlanId)"
+                  title="View">
+
+                  <i class="bi bi-eye"></i>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr
+              *ngIf="filteredProductions.length === 0">
+
+              <td
+                colspan="11"
+                class="text-center py-4">
+
+                No Packing Production Found
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

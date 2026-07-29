@@ -1,0 +1,270 @@
+<div class="container-fluid">
+
+    <!-- ========================= -->
+    <!-- Action Buttons -->
+    <!-- ========================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-cart-check-fill"></i>
+
+            Order Details
+
+        </h3>
+
+        <div>
+
+            <a
+                routerLink="/orders"
+                class="btn btn-secondary me-2">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back
+
+            </a>
+
+            <button
+                class="btn btn-primary me-2"
+                (click)="printOrder()">
+
+                <i class="bi bi-printer"></i>
+
+                Print
+
+            </button>
+
+            <button
+                class="btn btn-danger"
+                (click)="downloadPdf()">
+
+                <i class="bi bi-file-earmark-pdf"></i>
+
+                Download PDF
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Printable Area -->
+    <!-- ========================= -->
+
+    <div
+        id="print-section"
+        class="card shadow">
+
+        <div class="p-4 text-center border-bottom bg-light">
+            <h2 class="fw-bold text-primary mb-1 text-uppercase" style="letter-spacing: 1px;">
+                PK Fashions Ltd.
+            </h2>
+            <p class="mb-1 fw-semibold text-secondary">
+               PK Trade Center, Road #15, Dhanmondi, Dhaka-1208, Bangladesh
+            </p>
+            <p class="mb-0 text-mutedSmall small">
+                Phone: +880 1568-186408 | Email: pk@gmail.com | Web: www.pkfashions.com
+            </p>
+        </div>
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+
+                Order Information
+
+            </h4>
+
+        </div>
+
+        <div
+            class="card-body"
+            *ngIf="order">
+
+            <!-- Header Information -->
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Order ID</strong>
+
+                    <p>{{order.orderId}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>PO Number</strong>
+
+                    <p>{{order.poNumber}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Status</strong>
+
+                    <p>{{order.status}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Buyer</strong>
+
+                    <p>{{order.buyerName}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Style</strong>
+
+                    <p>{{order.styleName}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Shipping Address</strong>
+
+                    <p>{{order.shippingAddress}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Order Date</strong>
+
+                    <p>{{order.orderDate}}</p>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <strong>Ship Date</strong>
+
+                    <p>{{order.shipDate}}</p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- ========================= -->
+            <!-- Order Items -->
+            <!-- ========================= -->
+
+            <h5 class="mb-3">
+
+                Order Items
+
+            </h5>
+
+            <table class="table table-bordered">
+
+                <thead class="table-light">
+
+                <tr>
+
+                    <th>Type</th>
+
+                    <th>Size</th>
+
+                    <th>Quantity</th>
+
+                    <th>Unit Price</th>
+
+                    <th>Line Total</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr
+                    *ngFor="let item of order.items">
+
+                    <td>{{item.type}}</td>
+
+                    <td>{{item.size}}</td>
+
+                    <td>{{item.quantity}}</td>
+
+                    <td>{{item.unitPrice | number:'1.2-2'}}</td>
+
+                    <td>{{item.lineTotal | number:'1.2-2'}}</td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <!-- ========================= -->
+            <!-- Summary -->
+            <!-- ========================= -->
+
+            <div class="row justify-content-end">
+
+                <div class="col-md-4">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+
+                            <th>Total Quantity</th>
+
+                            <td>{{order.totalQuantity}}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Subtotal</th>
+
+                            <td>{{order.subtotal | number:'1.2-2'}}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>VAT (%)</th>
+
+                            <td>{{order.vatPercent}}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>VAT Amount</th>
+
+                            <td>{{order.vat | number:'1.2-2'}}</td>
+
+                        </tr>
+
+                        <tr class="table-success">
+
+                            <th>Grand Total</th>
+
+                            <th>{{order.grandTotal | number:'1.2-2'}}</th>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

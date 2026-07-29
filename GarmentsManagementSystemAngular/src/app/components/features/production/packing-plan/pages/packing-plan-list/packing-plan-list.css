@@ -1,0 +1,238 @@
+.container-fluid{
+    padding:30px;
+}
+
+.packing-card{
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    background:#fff;
+
+}
+
+.packing-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+
+}
+
+.card-header{
+
+    padding:18px 20px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.card-body{
+
+    padding:22px;
+
+}
+
+.input-group-text{
+
+    border-right:none;
+
+}
+
+.form-control{
+
+    border-left:none;
+
+    box-shadow:none!important;
+
+}
+
+.form-control:focus{
+
+    border-color:#ced4da;
+
+}
+
+.badge{
+
+    font-size:.78rem;
+
+    letter-spacing:.5px;
+
+}
+
+.small{
+
+    font-size:.82rem;
+
+}
+
+.progress{
+
+    height:14px;
+
+    border-radius:20px;
+
+    background:#edf2f7;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    border-radius:20px;
+
+    background:linear-gradient(90deg,#198754,#45d483);
+
+    transition:width .6s ease;
+
+}
+
+.btn{
+
+    border-radius:8px;
+
+    min-width:110px;
+
+}
+
+.btn i{
+
+    margin-right:4px;
+
+}
+
+
+/* Empty State */
+
+.display-1{
+
+    opacity:.35;
+
+}
+
+.text-center h4{
+
+    font-weight:700;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .container-fluid{
+
+        padding:20px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .card-body{
+
+        padding:18px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    .d-flex.justify-content-between{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .container-fluid{
+
+        padding:15px;
+
+    }
+
+    .card-header{
+
+        flex-direction:column;
+
+        align-items:flex-start!important;
+
+        gap:10px;
+
+    }
+
+    .badge{
+
+        align-self:flex-start;
+
+    }
+
+}
+
+/*==============================
+      Summary Cards
+===============================*/
+
+.summary-card {
+    border-radius: 14px;
+    padding: 16px 8px !important;
+    color: #fff;
+    transition: .3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card i {
+    font-size: 24px !important; 
+    margin-bottom: 4px;
+}
+
+.summary-card h5 {
+    font-size: 20px !important; 
+    font-weight: 700;
+    margin: 4px 0 0 0 !important;
+    white-space: nowrap; 
+}
+
+.summary-card .small {
+    font-size: 12px;
+    letter-spacing: .3px;
+    white-space: nowrap; 
+    opacity: 0.9;
+}
+
+/* Color Gradients */
+.summary-blue {
+    background: linear-gradient(135deg,#0d6efd,#4ea5ff);
+}
+
+.summary-green {
+    background: linear-gradient(135deg,#198754,#42c97b);
+}
+
+.summary-orange {
+    background: linear-gradient(135deg,#fd7e14,#ffb347);
+}

@@ -1,0 +1,199 @@
+<div class="container-fluid">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h3 class="mb-1">
+
+                <i class="bi bi-diagram-3-fill"></i>
+
+                BOM(BILL OF MATERIALS) Details
+
+            </h3>
+
+            <p class="text-muted mb-0" *ngIf="boms.length > 0">
+
+                <strong>{{ boms[0].styleCode }}</strong>
+
+                -
+
+                {{ boms[0].styleName }}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <a
+                class="btn btn-success me-2"
+                [routerLink]="['/bom/style', styleId, 'add']">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Add BOM Item
+
+            </a>
+
+            <a
+                routerLink="/bom"
+                class="btn btn-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Loading -->
+
+    <div
+        *ngIf="loading"
+        class="text-center py-5">
+
+        <div class="spinner-border text-primary"></div>
+
+    </div>
+
+    <!-- No Data -->
+
+    <div
+        *ngIf="!loading && boms.length === 0"
+        class="alert alert-warning text-center">
+
+        <h5>No BOM Items Found</h5>
+
+        <p class="mb-3">
+
+            This style doesn't have any BOM items yet.
+
+        </p>
+
+        <a
+            class="btn btn-success"
+            [routerLink]="['/bom/style', styleId, 'add']">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Add First BOM Item
+
+        </a>
+
+    </div>
+
+    <!-- BOM Table -->
+
+    <div
+        class="card"
+        *ngIf="!loading && boms.length > 0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Material</th>
+
+                            <th>Unit</th>
+
+                            <!-- <th>Base Fabric</th> -->
+
+                            <th>Qty</th>
+
+                            <th>Unit Price</th>
+
+                            <th>Total Cost</th>
+
+                            <th width="150">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let item of boms; let i = index">
+
+                            <td>{{ i + 1 }}</td>
+
+                            <td>{{ item.materialName }}</td>
+
+                            <td>{{ item.unit }}</td>
+
+                            <!-- <td>{{ item.baseFabric }}</td> -->
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>{{ item.unitPrice | number:'1.2-2' }}</td>
+
+                            <td>{{ item.totalCost | number:'1.2-2' }}</td>
+
+                            <td>
+
+                                <a
+                                    class="btn btn-warning btn-sm me-2"
+                                    [routerLink]="['/bom/edit', item.id]">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    (click)="deleteBom(item.id!)">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                    <tfoot class="table-light">
+
+                        <tr>
+
+                            <th colspan="6" class="text-end">
+
+                                Grand Total
+
+                            </th>
+
+                            <th>
+
+                                {{ grandTotal | number:'1.2-2' }}
+
+                            </th>
+
+                            <th></th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

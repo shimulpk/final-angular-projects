@@ -1,0 +1,130 @@
+/* ==========================================
+   Page
+========================================== */
+
+.container-fluid {
+    padding: 20px;
+    background: #f4f6f9;
+    min-height: calc(100vh - 80px);
+}
+
+/* ==========================================
+   Card
+========================================== */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+h3 {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* ==========================================
+   Table
+========================================== */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    white-space: nowrap;
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 600;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table tbody tr:hover {
+    background: #f8f9fa;
+    transition: .2s;
+}
+
+/* ==========================================
+   Badge
+========================================== */
+
+.badge {
+    font-size: 13px;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn i {
+    margin-right: 4px;
+}
+
+.btn-sm {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.btn-sm i {
+    margin: 0;
+}
+
+/* ==========================================
+   Spinner
+========================================== */
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 992px) {
+
+    .table {
+        font-size: 14px;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn-sm {
+        width: 32px;
+        height: 32px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+}

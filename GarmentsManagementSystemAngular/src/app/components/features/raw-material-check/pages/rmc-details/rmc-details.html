@@ -1,0 +1,100 @@
+<div class="container-fluid mt-4" *ngIf="rmc">
+    <!-- Action Buttons (Print / PDF) -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <button class="btn btn-success me-2" (click)="printReport()">
+                <i class="bi bi-printer"></i> Print
+            </button>
+            <button class="btn btn-danger me-2" (click)="downloadPdf()">
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </button>
+        </div>
+        <a routerLink="/raw-material-check" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+
+    <!-- Report Paper Container -->
+    <div class="report-paper shadow-sm" id="print-section">
+        
+        <!-- Company Header Section -->
+        <div class="company-header text-center mb-4">
+            <h2 class="company-name">PK FASHIONS LTD.</h2>
+            <p class="company-address">PK Trade Center, Road #15, Dhanmondi, Dhaka-1208, Bangladesh</p>
+            <p class="company-contact">Phone: +880 1568-186408 | Email: pk&#64;gmail.com | Web: www.pkfashions.com</p>
+        </div>
+
+        <!-- Section Title Banner -->
+        <div class="section-banner">
+            Raw Material Check Details
+        </div>
+
+        <!-- Information Grid -->
+        <div class="row info-grid my-4">
+            <div class="col-md-4 mb-3">
+                <span class="info-label">Order No</span>
+                <p class="info-value">{{ rmc.orderNumber }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <span class="info-label">Buyer</span>
+                <p class="info-value">{{ rmc.buyerName }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <span class="info-label">Style</span>
+                <p class="info-value">{{ rmc.styleName }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <span class="info-label">Order Quantity</span>
+                <p class="info-value">{{ rmc.totalOrderQty }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <span class="info-label">Created Date</span>
+                <p class="info-value">{{ rmc.createdAt | date:'dd-MMM-yyyy hh:mm a' }}</p>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Table Title -->
+        <h5 class="table-title mb-3">Material Items</h5>
+
+        <!-- Materials Table -->
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered custom-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>MATERIAL</th>
+                        <th>UNIT</th>
+                        <th class="text-end">QTY / PIECE</th>
+                        <th class="text-end">REQUIRED QTY</th>
+                        <th class="text-end">UNIT PRICE</th>
+                        <th class="text-end">TOTAL COST</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of rmc.rmcDetailsList; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ item.materialName }}</td>
+                        <td>{{ item.unit }}</td>
+                        <td class="text-end">{{ item.qtyPerPiece }}</td>
+                        <td class="text-end">{{ item.totalQtyRequired }}</td>
+                        <td class="text-end">{{ item.unitPrice | number:'1.2-2' }}</td>
+                        <td class="text-end">{{ item.totalMaterialCost | number:'1.2-2' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Table (Bottom Right) -->
+        <div class="row justify-content-end">
+            <div class="col-md-5 col-lg-4">
+                <table class="table table-bordered summary-table">
+                    <tr>
+                        <th>Grand Material Cost</th>
+                        <td class="text-end grand-total">{{ rmc.grandTotalCost | number:'1.2-2' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
