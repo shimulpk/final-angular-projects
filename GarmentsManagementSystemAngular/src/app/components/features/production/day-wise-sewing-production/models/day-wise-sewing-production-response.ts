@@ -19,5 +19,6 @@ export interface DayWiseSewingProductionResponse {
   styleNo: string;
 
   orderNo: string;
+    createdAt: string | null;   // Optional field for createdAt timestamp
 
 }

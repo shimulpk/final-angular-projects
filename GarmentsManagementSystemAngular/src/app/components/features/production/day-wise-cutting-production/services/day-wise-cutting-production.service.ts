@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
 import { DayWiseCuttingProductionResponse } from '../models/day-wise-cutting-production-response';
 import { CuttingPlanProgressResponse } from '../models/cutting-plan-progress-response';
 import { CuttingPlanResponse } from '../../cutting-plan/models/cutting-plan-response';
+import { DayWiseCuttingHistoryDetailsResponse } from '../models/day-wise-cutting-history-details-response';
+import { DayWiseCuttingProductionUpdateRequest } from '../models/day-wise-cutting-production-update-request';
 
 @Injectable({
   providedIn: 'root',
@@ -122,5 +124,38 @@ getCuttingPlanById(
   );
 
 }
+
+
+// Get History Details
+
+
+getHistoryDetails(
+  cuttingPlanId: number,
+  date: string
+): Observable<DayWiseCuttingHistoryDetailsResponse[]> {
+
+  return this.http.get<DayWiseCuttingHistoryDetailsResponse[]>(
+    `${this.apiUrl}/history/details`,
+    { params: { cuttingPlanId, date } }
+  );
+
+}
+
+
+// Update (single entry edit)
+
+
+update(
+  id: number,
+  request: DayWiseCuttingProductionUpdateRequest
+): Observable<DayWiseCuttingProductionResponse> {
+
+  return this.http.put<DayWiseCuttingProductionResponse>(
+    `${this.apiUrl}/${id}`,
+    request
+  );
+
+}
+
 
 }
