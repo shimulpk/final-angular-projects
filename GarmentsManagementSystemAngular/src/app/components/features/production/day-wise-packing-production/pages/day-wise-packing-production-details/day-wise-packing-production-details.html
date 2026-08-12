@@ -1,319 +1,250 @@
 <div class="container-fluid py-4">
-
   <!-- Header -->
 
   <div class="d-flex justify-content-between align-items-center mb-4">
-
     <div>
-
       <h3 class="fw-bold mb-1">
-
         <i class="bi bi-box-seam me-2 text-primary"></i>
 
         Packing Production Details
-
       </h3>
 
-      <small class="text-muted">
-
-        Complete Packing Production History
-
-      </small>
-
+      <small class="text-muted"> Complete Packing Production History </small>
     </div>
 
-    <button
-      class="btn btn-outline-primary"
-      (click)="back()">
-
+    <button class="btn btn-outline-primary" (click)="back()">
       <i class="bi bi-arrow-left me-2"></i>
 
       Back
-
     </button>
-
   </div>
 
   <!-- Loading -->
 
-  <div
-    *ngIf="loading"
-    class="text-center py-5">
-
+  <div *ngIf="loading" class="text-center py-5">
     <div class="spinner-border text-primary"></div>
-
   </div>
 
   <div *ngIf="!loading && packingPlan">
-
     <!-- Summary Card -->
 
     <div class="card shadow-sm border-0 mb-4">
-
       <div class="card-header bg-primary text-white">
-
         <h5 class="mb-0">
-
           <i class="bi bi-card-checklist me-2"></i>
 
           Packing Plan Summary
-
         </h5>
-
       </div>
 
       <div class="card-body">
-
         <div class="row g-4">
-
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Packing Plan
-
-            </label>
+            <label class="summary-label"> Packing Plan </label>
 
             <div class="summary-value">
-
               {{ packingPlan.packingPlanId }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Buyer
-
-            </label>
+            <label class="summary-label"> Buyer </label>
 
             <div class="summary-value">
-
               {{ packingPlan.buyerName }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Order No
-
-            </label>
+            <label class="summary-label"> Order No </label>
 
             <div class="summary-value">
-
               {{ packingPlan.orderNo }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Style
-
-            </label>
+            <label class="summary-label"> Style </label>
 
             <div class="summary-value">
-
               {{ packingPlan.styleNo }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Color
-
-            </label>
+            <label class="summary-label"> Color </label>
 
             <div class="summary-value">
-
               {{ packingPlan.color }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Target Qty
-
-            </label>
+            <label class="summary-label"> Target Qty </label>
 
             <div class="summary-value text-primary fw-bold">
-
               {{ packingPlan.inputQty }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Packed So Far
-
-            </label>
+            <label class="summary-label"> Packed So Far </label>
 
             <div class="summary-value text-success fw-bold">
-
               {{ packingPlan.totalPackedQty }}
-
             </div>
-
           </div>
 
           <div class="col-lg-3">
-
-            <label class="summary-label">
-
-              Remaining
-
-            </label>
+            <label class="summary-label"> Remaining </label>
 
             <div class="summary-value text-danger fw-bold">
-
               {{ packingPlan.inputQty - packingPlan.totalPackedQty }}
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
 
     <!-- History -->
 
     <div class="card shadow-sm border-0">
-
       <div class="card-header bg-dark text-white">
-
         <h5 class="mb-0">
-
           <i class="bi bi-calendar3 me-2"></i>
-
           Day Wise Packing History
-
         </h5>
-
       </div>
 
       <div class="card-body">
-
         <div class="table-responsive">
-
           <table class="table table-hover align-middle">
-
             <thead class="table-light">
-
               <tr>
-
                 <th>#</th>
-
                 <th>Date</th>
-
-                <th class="text-center">
-
-                  Packed Qty
-
-                </th>
-
-                <th class="text-center">
-
-                  Cartons
-
-                </th>
-
-                <th class="text-center">
-
-                  Reject Qty
-
-                </th>
-
+                <th class="text-center">Packed Qty</th>
+                <th class="text-center">Cartons</th>
+                <th class="text-center">Reject Qty</th>
+                <th class="text-center" width="110">Action</th>
               </tr>
-
             </thead>
 
             <tbody>
-
-              <tr
-                *ngFor="
-                  let production of productions;
-                  let i = index
-                ">
+              <tr *ngFor="let row of groupedProductions; let i = index">
+                <td>{{ i + 1 }}</td>
 
                 <td>
-
-                  {{ i + 1 }}
-
-                </td>
-
-                <td>
-
-                  {{ production.date }}
-
+                  {{ row.date }}
+                  <span
+                    class="badge bg-secondary ms-1"
+                    *ngIf="row.entryCount > 1"
+                    title="{{ row.entryCount }} টি entry থেকে যোগ হয়েছে"
+                  >
+                    {{ row.entryCount }} entries
+                  </span>
                 </td>
 
                 <td class="text-center fw-bold text-success">
-
-                  {{ production.todayPackedQty }}
-
+                  {{ row.totalPacked }}
                 </td>
 
                 <td class="text-center">
-
-                  {{ production.todayPackedCartons }}
-
+                  {{ row.totalCartons }}
                 </td>
 
                 <td class="text-center fw-bold text-danger">
-
-                  {{ production.todayRejectQty }}
-
+                  {{ row.totalReject }}
                 </td>
 
-              </tr>
-
-              <tr *ngIf="productions.length === 0">
-
-                <td
-                  colspan="5"
-                  class="text-center py-4">
-
-                  No Production History Found
-
+                <td class="text-center">
+                  <button class="btn btn-sm btn-outline-primary" (click)="openEditModal(row.date)">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Edit
+                  </button>
                 </td>
-
               </tr>
 
+              <tr *ngIf="groupedProductions.length === 0">
+                <td colspan="6" class="text-center py-4">No Production History Found</td>
+              </tr>
             </tbody>
-
           </table>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
 
+  <!-- Edit Modal -->
+  <div class="modal fade" id="editPackingProductionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Production — {{ editDate }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Entry Time</th>
+                <th class="text-center">Packed Qty</th>
+                <th class="text-center">Reject Qty</th>
+                <th class="text-center" width="130">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let entry of editEntries">
+                <td>{{ entry.createdAt ? (entry.createdAt | date: 'short') : '—' }}</td>
+                <td class="text-center">
+                  <input
+                    type="number"
+                    class="form-control form-control-sm text-center"
+                    [(ngModel)]="entry.todayPackedQty"
+                    min="0"
+                  />
+                </td>
+                <td class="text-center">
+                  <input
+                    type="number"
+                    class="form-control form-control-sm text-center"
+                    [(ngModel)]="entry.todayRejectQty"
+                    min="0"
+                  />
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn btn-sm btn-success me-1"
+                    [disabled]="editSaving[entry.id]"
+                    (click)="saveEntry(entry)"
+                  >
+                    <span
+                      class="spinner-border spinner-border-sm"
+                      *ngIf="editSaving[entry.id]"
+                    ></span>
+                    <i class="bi bi-check-lg" *ngIf="!editSaving[entry.id]"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteEntry(entry)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="editEntries.length === 0">
+                <td colspan="4" class="text-center py-3">No entries found</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <small class="text-muted">
+            Note: If you delete an entry, it will be permanently removed from the system. Please proceed with caution.
+          </small>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

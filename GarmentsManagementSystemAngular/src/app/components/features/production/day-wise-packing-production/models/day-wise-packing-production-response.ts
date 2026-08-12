@@ -19,4 +19,6 @@ export interface DayWisePackingProductionResponse {
   todayPackedCartons: number;
 
   todayRejectQty: number;
+
+   createdAt: string | null;  
 }

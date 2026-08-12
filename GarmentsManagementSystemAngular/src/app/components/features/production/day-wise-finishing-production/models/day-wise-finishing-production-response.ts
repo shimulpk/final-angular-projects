@@ -17,4 +17,5 @@ export interface DayWiseFinishingProductionResponse {
   styleNo: string;
 
   buyerName: string;
+  createdAt: string | null;   
 }

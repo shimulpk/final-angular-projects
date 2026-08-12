@@ -1,26 +1,18 @@
-
 <div class="container-fluid py-4">
-
   <div *ngIf="loading" class="text-center py-5">
     <div class="spinner-border text-primary"></div>
   </div>
 
   <div *ngIf="!loading && plan">
-
     <div class="card shadow mb-4">
-
       <div class="card-header bg-primary text-white">
-        <h4 class="mb-0">
-          Day Wise Finishing Production Details
-        </h4>
+        <h4 class="mb-0">Day Wise Finishing Production Details</h4>
       </div>
 
       <div class="card-body">
-
         <!-- Plan Information -->
 
         <div class="row">
-
           <div class="col-md-3 mb-3">
             <small class="text-muted">Finishing Plan</small>
             <h6>{{ plan.finishingPlanId }}</h6>
@@ -40,11 +32,9 @@
             <small class="text-muted">Style</small>
             <h6>{{ plan.styleNo }}</h6>
           </div>
-
         </div>
 
         <div class="row">
-
           <div class="col-md-3 mb-3">
             <small class="text-muted">Color</small>
             <h6>{{ plan.color }}</h6>
@@ -68,319 +58,280 @@
                 class="badge"
                 [ngClass]="{
                   'bg-success': plan.status === 'COMPLETED',
-                  'bg-warning text-dark': plan.status === 'IN_PROGRESS'
-                }">
-
+                  'bg-warning text-dark': plan.status === 'IN_PROGRESS',
+                }"
+              >
                 {{ plan.status }}
-
               </span>
             </h6>
-
           </div>
-
         </div>
 
-        <hr>
+        <hr />
 
         <!-- Process -->
 
-        <h5 class="mb-3">
-          Finishing Process
-        </h5>
+        <h5 class="mb-3">Finishing Process</h5>
 
         <div class="row">
-
           <div class="col-md-3 mb-3">
-
             <div
               class="card text-center"
-              [ngClass]="plan.procTrimming ? 'border-success' : 'border-secondary'">
-
+              [ngClass]="plan.procTrimming ? 'border-success' : 'border-secondary'"
+            >
               <div class="card-body">
-
                 <h6>Trimming</h6>
 
-                <span
-                  class="badge"
-                  [ngClass]="plan.procTrimming ? 'bg-success' : 'bg-secondary'">
-
+                <span class="badge" [ngClass]="plan.procTrimming ? 'bg-success' : 'bg-secondary'">
                   {{ plan.procTrimming ? 'YES' : 'NO' }}
-
                 </span>
-
               </div>
-
             </div>
-
           </div>
 
           <div class="col-md-3 mb-3">
-
             <div
               class="card text-center"
-              [ngClass]="plan.procIroning ? 'border-success' : 'border-secondary'">
-
+              [ngClass]="plan.procIroning ? 'border-success' : 'border-secondary'"
+            >
               <div class="card-body">
-
                 <h6>Ironing</h6>
 
-                <span
-                  class="badge"
-                  [ngClass]="plan.procIroning ? 'bg-success' : 'bg-secondary'">
-
+                <span class="badge" [ngClass]="plan.procIroning ? 'bg-success' : 'bg-secondary'">
                   {{ plan.procIroning ? 'YES' : 'NO' }}
-
                 </span>
-
               </div>
-
             </div>
-
           </div>
 
           <div class="col-md-3 mb-3">
-
             <div
               class="card text-center"
-              [ngClass]="plan.procWashing ? 'border-success' : 'border-secondary'">
-
+              [ngClass]="plan.procWashing ? 'border-success' : 'border-secondary'"
+            >
               <div class="card-body">
-
                 <h6>Washing</h6>
 
-                <span
-                  class="badge"
-                  [ngClass]="plan.procWashing ? 'bg-success' : 'bg-secondary'">
-
+                <span class="badge" [ngClass]="plan.procWashing ? 'bg-success' : 'bg-secondary'">
                   {{ plan.procWashing ? 'YES' : 'NO' }}
-
                 </span>
-
               </div>
-
             </div>
-
           </div>
 
           <div class="col-md-3 mb-3">
-
             <div
               class="card text-center"
-              [ngClass]="plan.procButtonAttach ? 'border-success' : 'border-secondary'">
-
+              [ngClass]="plan.procButtonAttach ? 'border-success' : 'border-secondary'"
+            >
               <div class="card-body">
-
                 <h6>Button Attach</h6>
 
                 <span
                   class="badge"
-                  [ngClass]="plan.procButtonAttach ? 'bg-success' : 'bg-secondary'">
-
+                  [ngClass]="plan.procButtonAttach ? 'bg-success' : 'bg-secondary'"
+                >
                   {{ plan.procButtonAttach ? 'YES' : 'NO' }}
-
                 </span>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
 
-        <hr>
+        <hr />
 
         <!-- Day Wise History -->
 
-        <h5 class="mb-3">
-
-          Day Wise Finishing History
-
-        </h5>
+        <h5 class="mb-3">Day Wise Finishing History</h5>
 
         <div class="table-responsive">
-
           <table class="table table-bordered table-hover">
-
             <thead class="table-light">
-
-            <tr>
-
-              <th>SL</th>
-
-              <th>Date</th>
-
-              <th class="text-center">Pass Qty</th>
-
-              <th class="text-center">Reject Qty</th>
-
-              <th>Remarks</th>
-
-            </tr>
-
+              <tr>
+                <th>SL</th>
+                <th>Date</th>
+                <th class="text-center">Pass Qty</th>
+                <th class="text-center">Reject Qty</th>
+                <th>Remarks</th>
+                <th class="text-center" width="110">Action</th>
+              </tr>
             </thead>
 
             <tbody>
+              <tr *ngFor="let row of groupedProductions; let i = index">
+                <td>{{ i + 1 }}</td>
 
-            <tr *ngFor="let production of productions; let i=index">
+                <td>
+                  {{ row.date }}
+                  <span
+                    class="badge bg-secondary ms-1"
+                    *ngIf="row.entryCount > 1"
+                    title="{{ row.entryCount }} entries in this date"
+                  >
+                    {{ row.entryCount }} entries
+                  </span>
+                </td>
 
-              <td>{{ i + 1 }}</td>
+                <td class="text-center text-success fw-bold">
+                  {{ row.totalPass }}
+                </td>
 
-              <td>{{ production.date }}</td>
+                <td class="text-center text-danger fw-bold">
+                  {{ row.totalReject }}
+                </td>
 
-              <td class="text-center text-success fw-bold">
+                <td>
+                  {{ row.remarks || '-' }}
+                </td>
 
-                {{ production.passQty }}
+                <td class="text-center">
+                  <button class="btn btn-sm btn-outline-primary" (click)="openEditModal(row.date)">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Edit
+                  </button>
+                </td>
+              </tr>
 
-              </td>
-
-              <td class="text-center text-danger fw-bold">
-
-                {{ production.rejectQty }}
-
-              </td>
-
-              <td>
-
-                {{ production.remarks || '-' }}
-
-              </td>
-
-            </tr>
-
-            <tr *ngIf="productions.length===0">
-
-              <td colspan="5" class="text-center">
-
-                No Production Found
-
-              </td>
-
-            </tr>
-
+              <tr *ngIf="groupedProductions.length === 0">
+                <td colspan="6" class="text-center">No Production Found</td>
+              </tr>
             </tbody>
+          </table>
+        </div>
 
+        <hr />
+
+        <!-- Summary -->
+
+        <h5 class="mb-3">Production Summary</h5>
+
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <div class="card border-primary">
+              <div class="card-body text-center">
+                <h6>Target Qty</h6>
+
+                <h3 class="text-primary">
+                  {{ plan.targetQty }}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <div class="card border-success">
+              <div class="card-body text-center">
+                <h6>Total Pass</h6>
+
+                <h3 class="text-success">
+                  {{ getTotalPass() }}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <div class="card border-danger">
+              <div class="card-body text-center">
+                <h6>Total Reject</h6>
+
+                <h3 class="text-danger">
+                  {{ getTotalReject() }}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <div class="card border-warning">
+              <div class="card-body text-center">
+                <h6>Achievement</h6>
+
+                <h3 class="text-warning">{{ getAchievementPercentage() | number: '1.0-0' }}%</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h6>Overall Progress</h6>
+
+          <div class="progress" style="height: 30px">
+            <div
+              class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+              [style.width.%]="getAchievementPercentage()"
+            >
+              {{ getAchievementPercentage() | number: '1.0-0' }}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+   <!-- Edit Modal -->
+  <div class="modal fade" id="editFinishingProductionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Production — {{ editDate }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <table class="table table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Entry Time</th>
+                <th class="text-center">Pass Qty</th>
+                <th class="text-center">Reject Qty</th>
+                <th>Remarks</th>
+                <th class="text-center" width="130">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let entry of editEntries">
+                <td>{{ entry.createdAt ? (entry.createdAt | date:'short') : '—' }}</td>
+                <td class="text-center">
+                  <input type="number" class="form-control form-control-sm text-center"
+                         [(ngModel)]="entry.passQty" min="0">
+                </td>
+                <td class="text-center">
+                  <input type="number" class="form-control form-control-sm text-center"
+                         [(ngModel)]="entry.rejectQty" min="0">
+                </td>
+                <td>
+                  <input type="text" class="form-control form-control-sm"
+                         [(ngModel)]="entry.remarks">
+                </td>
+                <td class="text-center">
+                  <button class="btn btn-sm btn-success me-1" [disabled]="editSaving[entry.id]" (click)="saveEntry(entry)">
+                    <span class="spinner-border spinner-border-sm" *ngIf="editSaving[entry.id]"></span>
+                    <i class="bi bi-check-lg" *ngIf="!editSaving[entry.id]"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteEntry(entry)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="editEntries.length===0">
+                <td colspan="5" class="text-center py-3">No entries found</td>
+              </tr>
+            </tbody>
           </table>
 
         </div>
 
-        <hr>
-
-        <!-- Summary -->
-
-        <h5 class="mb-3">
-
-          Production Summary
-
-        </h5>
-
-        <div class="row">
-
-          <div class="col-md-3 mb-3">
-
-            <div class="card border-primary">
-
-              <div class="card-body text-center">
-
-                <h6>Target Qty</h6>
-
-                <h3 class="text-primary">
-
-                  {{ plan.targetQty }}
-
-                </h3>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="col-md-3 mb-3">
-
-            <div class="card border-success">
-
-              <div class="card-body text-center">
-
-                <h6>Total Pass</h6>
-
-                <h3 class="text-success">
-
-                  {{ getTotalPass() }}
-
-                </h3>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="col-md-3 mb-3">
-
-            <div class="card border-danger">
-
-              <div class="card-body text-center">
-
-                <h6>Total Reject</h6>
-
-                <h3 class="text-danger">
-
-                  {{ getTotalReject() }}
-
-                </h3>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="col-md-3 mb-3">
-
-            <div class="card border-warning">
-
-              <div class="card-body text-center">
-
-                <h6>Achievement</h6>
-
-                <h3 class="text-warning">
-
-                  {{ getAchievementPercentage() | number:'1.0-0' }}%
-
-                </h3>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        <div class="mt-4">
-
-          <h6>Overall Progress</h6>
-
-          <div class="progress" style="height:30px">
-
-            <div
-              class="progress-bar bg-success progress-bar-striped progress-bar-animated"
-              [style.width.%]="getAchievementPercentage()">
-
-              {{ getAchievementPercentage() | number:'1.0-0' }}%
-
-            </div>
-
-          </div>
-
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
 
       </div>
-
     </div>
-
   </div>
 
-</div>
 
+</div>
